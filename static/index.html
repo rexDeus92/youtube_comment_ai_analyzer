@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#191919">
+  <title>commentscope — read the comments</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <div class="app" id="app">
+    <aside class="sidebar" id="sidebar" aria-label="Chat history">
+      <div class="sidebar-head">
+        <button class="new-chat" id="new-chat" type="button"><span class="plus">+</span> New chat</button>
+      </div>
+      <nav class="history" id="history" aria-label="Recent videos"></nav>
+      <div class="sidebar-foot">
+        <button class="side-button" id="open-api" type="button">
+          <span class="side-icon">⌁</span><span>API connections</span><span class="side-count" id="api-count"></span>
+        </button>
+        <button class="side-button" id="theme-toggle" type="button">
+          <span class="side-icon" id="theme-icon">◐</span><span id="theme-label">Dark</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-label="Toggle sidebar">☰</button>
+      <div class="thread">
+        <div class="thread-scroll" id="thread-scroll">
+          <div class="thread-inner" id="thread-inner">
+            <div class="empty" id="empty">
+              <h1>What are the comments saying?</h1>
+              <p>Paste a YouTube link to analyze comments.</p>
+            </div>
+            <div class="messages" id="messages"></div>
+          </div>
+        </div>
+
+        <div class="composer-area">
+          <form class="composer" id="composer" autocomplete="off">
+            <textarea id="input" rows="1" placeholder="Paste a YouTube link or ask a follow-up…" aria-label="Message"></textarea>
+            <div class="composer-tools">
+              <div class="model-picker">
+                <button type="button" class="model-btn" id="model-btn" aria-haspopup="true" aria-expanded="false">
+                  <span class="model-dot" id="model-dot"></span>
+                  <span class="model-name" id="model-label">Choose model</span>
+                  <span class="caret">⌄</span>
+                </button>
+                <div class="model-popover" id="model-popover" hidden></div>
+              </div>
+              <button type="submit" class="send-btn" id="send" aria-label="Send">↑</button>
+            </div>
+          </form>
+          <div class="composer-note" id="composer-note" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="overlay" id="api-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="api-title">
+      <div class="modal-head">
+        <h2 id="api-title">API connections</h2>
+        <button class="icon-btn" id="api-close" type="button" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="profiles" id="profiles"></div>
+        <button class="ghost-btn wide" id="add-profile" type="button">+ Add connection</button>
+        <details class="optional-block" id="youtube-access">
+          <summary>YouTube access (optional)</summary>
+          <p>Only needed when YouTube blocks direct scraping. Leave empty to use the direct keyless scraper.</p>
+          <div class="field full">
+            <span>Proxy URL</span>
+            <input type="text" id="youtube-proxy" placeholder="http://127.0.0.1:10808 or socks5://user:pass@host:port" autocomplete="off">
+          </div>
+          <div class="field full">
+            <span>Browser cookies</span>
+            <select id="youtube-cookies">
+              <option value="">None</option>
+              <option value="chrome">Chrome</option>
+              <option value="edge">Edge</option>
+              <option value="firefox">Firefox</option>
+              <option value="brave">Brave</option>
+            </select>
+          </div>
+          <span class="field-result" id="youtube-access-note">HTTP_PROXY / HTTPS_PROXY from .env or the system is picked up automatically.</span>
+        </details>
+        <details class="optional-block">
+          <summary>Optional: YouTube official API key</summary>
+          <p>Not required — the keyless scraper is active by default, and this key is only used as a fallback if both scrapers fail.</p>
+          <div class="inline-field">
+            <input type="password" id="youtube-key" placeholder="AIza…" autocomplete="off" aria-label="YouTube API key">
+            <button class="ghost-btn" id="test-youtube" type="button">Test</button>
+          </div>
+          <span class="field-result" id="youtube-state"></span>
+        </details>
+      </div>
+      <div class="modal-foot">
+        <span class="modal-note">Keys stay in this browser only.</span>
+        <button class="primary-btn" id="api-done" type="button">Done</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
